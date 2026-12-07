@@ -44,21 +44,102 @@ main>section:not(.hero){padding:clamp(72px,9vw,145px) 0}.section-head,.section-h
 /* Correções de integração e responsividade */
 .hero{padding:0;min-height: min(900px,100svh)}.hero-grid{width:min(var(--max),calc(100% - clamp(40px,9vw,144px)))}.hero-visual{max-width:none;margin:0}.hero-photo{max-width:none}.hero:after{background-size:cover}.band-inner{align-items:stretch}.section-head h2,.section-head p{min-width:0}.feature-card,.step,.split>div{min-width:0}.cta-section a:focus-visible{outline-color:#17181a}.ap-product{align-self:center}.feature-card:before{pointer-events:none}.hero .hero-notes span{white-space:normal}.hero-photo:not([src]){visibility:hidden}.nav-links a{min-height:44px;align-items:center}.nav-links a:focus-visible{outline-offset:2px}.hero h1,.cta-box h2{overflow-wrap:break-word}.hero-visual{pointer-events:none}.reveal{opacity:1!important;transform:none!important}.cta-box .btn-outline{color:#17181a}.cta-box .btn-outline:hover{color:#17181a}.nav-cta{white-space:nowrap}.hero .hero-reassurance{font-size:13px}.hero-index{pointer-events:none}@media(max-width:970px){.hero-copy{text-align:left}.hero-copy p{margin-inline:0}.hero-buttons,.hero-notes{justify-content:flex-start}.hero-visual{max-width:none;margin:0}.hero-photo{width:100%;height:100%}}@media(max-width:850px){.hero-grid{width:calc(100% - 44px)}.hero{min-height:720px}}@media(max-width:760px){.mobile-toggle{display:block}.nav-links{position:absolute;left:0;right:0;top:70px;display:none;flex-direction:column;align-items:stretch;padding:10px 24px 22px;background:#17181a;border-bottom:1px solid #333}.nav-links.open{display:flex}.nav-inner{min-height:70px}.nav-links a{padding:12px 0;border-bottom:1px solid #333}.nav-cta{display:none}}@media(max-width:680px){.hero{min-height: min(850px,100svh);padding:0}.hero-grid{width:calc(100% - 36px)}.hero-visual{min-height:0}.hero-photo{width:100%;height:100%}.hero-buttons{align-items:stretch}.hero-notes{font-size:11px}.ap-hero-index{bottom:15px}.nav-links a{white-space:normal}.band-inner{gap:0}.footer-inner{padding-bottom:50px}.split.reverse .split-image{order:0}}
 </style>
-<style id="autoprime-blur-stack">
-/* Blur Stack — transição em cinco camadas, sem bibliotecas externas. */
+<style id="autoprime-blur-stack-v2">
+/* BLUR STACK V2 — transição do viewport inteiro, não apenas dos links. */
 html.ap-stack-jump{scroll-behavior:auto!important}
-.ap-blur-stack{position:fixed;inset:0;z-index:98;pointer-events:none;overflow:hidden;visibility:hidden;isolation:isolate}
-.ap-blur-stack.is-covering,.ap-blur-stack.is-revealing{visibility:visible}
-.ap-blur-layer{position:absolute;left:0;right:0;top:calc(var(--i) * 20% - 2px);height:calc(20% + 4px);opacity:0;background:rgba(16,17,19,.94);backdrop-filter:blur(22px) saturate(.75);-webkit-backdrop-filter:blur(22px) saturate(.75);will-change:opacity,transform;transform:translateY(calc(var(--direction,1) * 12px))}
-.ap-blur-stack.is-covering .ap-blur-layer{animation:ap-stack-cover 220ms cubic-bezier(.22,.7,.25,1) both;animation-delay:calc(var(--order) * 30ms)}
-.ap-blur-stack.is-revealing .ap-blur-layer{animation:ap-stack-reveal 260ms cubic-bezier(.22,.7,.25,1) both;animation-delay:calc(var(--order) * 32ms)}
-@keyframes ap-stack-cover{from{opacity:0;transform:translateY(calc(var(--direction,1) * 12px))}to{opacity:1;transform:translateY(0)}}
-@keyframes ap-stack-reveal{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(calc(var(--direction,1) * -12px))}}
+html.ap-stack-running{overflow-anchor:none}
+html.ap-stack-running::view-transition{background:#101113;pointer-events:none}
+html.ap-stack-running::view-transition-group(root){animation:none!important}
+html.ap-stack-running::view-transition-image-pair(root){isolation:isolate}
+html.ap-stack-running::view-transition-old(root),html.ap-stack-running::view-transition-new(root){mix-blend-mode:normal;transform-origin:50% 50%;backface-visibility:hidden;object-fit:cover;animation-duration:1100ms!important;animation-timing-function:cubic-bezier(.22,.65,.24,1)!important;animation-fill-mode:both!important}
+html.ap-stack-running::view-transition-old(root){z-index:2;animation-name:ap-page-out!important}
+html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-page-in!important}
+@keyframes ap-page-out{
+  0%{opacity:1;filter:blur(0);transform:scale(1)}
+  22%{opacity:1;filter:blur(7px);transform:translateY(calc(var(--ap-dir,1) * -8px)) scale(1.025)}
+  45%{opacity:.8;filter:blur(20px);transform:translateY(calc(var(--ap-dir,1) * -22px)) scale(1.065)}
+  68%{opacity:0;filter:blur(36px);transform:translateY(calc(var(--ap-dir,1) * -42px)) scale(1.11)}
+  100%{opacity:0;filter:blur(36px);transform:scale(1.11)}
+}
+@keyframes ap-page-in{
+  0%,16%{opacity:0;filter:blur(38px);transform:translateY(calc(var(--ap-dir,1) * 40px)) scale(1.10)}
+  42%{opacity:1;filter:blur(24px);transform:translateY(calc(var(--ap-dir,1) * 19px)) scale(1.055)}
+  72%{opacity:1;filter:blur(8px);transform:translateY(calc(var(--ap-dir,1) * 5px)) scale(1.018)}
+  100%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}
+}
+/* Fallback para navegadores sem View Transition API: desfoque real do documento inteiro. */
+.ap-fullscreen-glass{position:fixed;inset:0;z-index:2147483647;pointer-events:none;overflow:hidden;visibility:hidden}
+.ap-fullscreen-glass.ap-cover,.ap-fullscreen-glass.ap-uncover{visibility:visible}
+.ap-fullscreen-glass i{position:absolute;left:0;right:0;top:calc(var(--i) * 20% - 5%);height:30%;opacity:0;background:linear-gradient(180deg,transparent,rgba(16,17,19,.24) 25%,rgba(16,17,19,.24) 75%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent)}
+.ap-fullscreen-glass.ap-cover i{animation:ap-glass-in 340ms ease both;animation-delay:calc(var(--order) * 35ms)}
+.ap-fullscreen-glass.ap-uncover i{animation:ap-glass-out 420ms ease both;animation-delay:calc(var(--order) * 35ms)}
+@keyframes ap-glass-in{from{opacity:0}to{opacity:1}}
+@keyframes ap-glass-out{from{opacity:1}to{opacity:0}}
 .nav-links a{position:relative;transition:color .2s ease}
 .nav-links a[aria-current="location"]{color:var(--orange)}
 @media(min-width:761px){.nav-links a:after{content:'';position:absolute;bottom:3px;left:0;right:0;height:1px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}.nav-links a[aria-current="location"]:after{transform:scaleX(1)}}
-@media(max-width:760px){.nav-links.open a{animation:ap-mobile-stack 300ms cubic-bezier(.22,.7,.25,1) both}.nav-links.open a:nth-child(2){animation-delay:35ms}.nav-links.open a:nth-child(3){animation-delay:70ms}.nav-links.open a:nth-child(4){animation-delay:105ms}@keyframes ap-mobile-stack{from{opacity:0;filter:blur(8px);transform:translateY(-7px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}}
-@media(prefers-reduced-motion:reduce){.ap-blur-stack{display:none!important}.nav-links.open a{animation:none!important;filter:none;transform:none;opacity:1}}
+@media(max-width:760px){.nav-links.open a{animation:ap-mobile-stack 300ms ease both}.nav-links.open a:nth-child(2){animation-delay:35ms}.nav-links.open a:nth-child(3){animation-delay:70ms}.nav-links.open a:nth-child(4){animation-delay:105ms}@keyframes ap-mobile-stack{from{opacity:0;filter:blur(8px);transform:translateY(-7px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){.ap-fullscreen-glass{display:none!important}.nav-links.open a{animation:none!important;filter:none;transform:none;opacity:1}}
+</style>
+<style id="autoprime-animated-gradient-v3">
+/* ANIMATED GRADIENT — preserva o Blur Stack V2 e a identidade AutoPrime. */
+@keyframes ap-gradient-flow{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@keyframes ap-ambient-flow{
+  0%,100%{background-position:0% 50%,100% 50%}
+  50%{background-position:100% 50%,0% 50%}
+}
+/* Luz ambiente em movimento sobre a fotografia, atrás de todos os textos. */
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(ellipse at 72% 62%,rgba(255,116,23,.36) 0%,rgba(255,82,10,.12) 28%,transparent 58%),radial-gradient(ellipse at 34% 78%,rgba(255,148,70,.15),transparent 55%);
+  background-size:170% 150%,155% 140%;background-repeat:no-repeat;
+  animation:ap-ambient-flow 8s ease-in-out infinite;
+}
+.hero-copy{z-index:2}
+/* Gradiente visível no título principal e nos destaques das seções escuras. */
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .hero h1 .accent,.showcase h2 .accent,#para-quem h2 .accent,.faq h2 .accent{
+    color:transparent;
+    background-image:linear-gradient(105deg,#ff7417 0%,#ffad66 25%,#ffe1a5 48%,#ff9a50 65%,#ff7417 100%);
+    background-size:260% 100%;background-position:0% 50%;
+    -webkit-background-clip:text;background-clip:text;
+    animation:ap-gradient-flow 4.5s ease-in-out infinite;
+  }
+}
+/* Fundos de seção: movimento contínuo sem mudar a estrutura ou a legibilidade. */
+.showcase,.faq,#para-quem{
+  background-color:#111214;
+  background-image:radial-gradient(ellipse at 85% 30%,rgba(255,116,23,.17),transparent 55%),linear-gradient(115deg,#101113 8%,#27201c 45%,#17191c 72%,#101113 100%);
+  background-size:165% 140%,240% 100%;background-repeat:no-repeat;
+  animation:ap-ambient-flow 12s ease-in-out infinite;
+}
+.faq{animation-delay:-4s}
+#para-quem{animation-delay:-7s}
+.features,.steps{
+  background-image:linear-gradient(115deg,#f2f0ea 0%,#f9f5ef 28%,#f1dfce 50%,#ebe8e1 75%,#f2f0ea 100%);
+  background-size:240% 100%;animation:ap-gradient-flow 14s ease-in-out infinite;
+}
+.steps{animation-delay:-6s}
+/* Botões principais e chamada final com o mesmo movimento de cor. */
+.btn-primary:not(.cta-box .btn-primary){
+  background-image:linear-gradient(105deg,#ff7417 0%,#ffad62 30%,#ff8b37 60%,#ff7417 100%);
+  background-size:240% 100%;animation:ap-gradient-flow 5s ease-in-out infinite;
+}
+.btn-primary:not(.cta-box .btn-primary):hover{animation-play-state:paused;background-position:50% 50%}
+.cta-section{
+  background-image:linear-gradient(110deg,#ff7417 0%,#ff9e50 30%,#ffc07d 48%,#ff8734 70%,#ff7417 100%);
+  background-size:250% 100%;animation:ap-gradient-flow 8s ease-in-out infinite;
+}
+.nav{
+  background-image:linear-gradient(110deg,#101113 0%,#241a15 48%,#101113 100%);
+  background-size:220% 100%;animation:ap-gradient-flow 12s ease-in-out infinite;
+}
+@media(prefers-reduced-motion:reduce){
+  .hero::before,.hero h1 .accent,.showcase h2 .accent,#para-quem h2 .accent,.faq h2 .accent,.showcase,.faq,#para-quem,.features,.steps,.btn-primary,.cta-section,.nav{animation:none!important;background-position:50% 50%}
+}
 </style>
 </head>
 <body>
@@ -107,107 +188,113 @@ html.ap-stack-jump{scroll-behavior:auto!important}
 <script id="autoprime-original-photo">
 (async()=>{try{const response=await fetch("https://raw.githubusercontent.com/laboratorioti179-gif/autoprimelanding/34931182e75efbef544aad0d8a08cb349570233d/site-ls/index.html");if(!response.ok)throw new Error('Foto original indisponível');const original=new DOMParser().parseFromString(await response.text(),'text/html');const source=original.querySelector('.hero-photo')?.getAttribute('src');if(source?.startsWith('data:image/')){const photo=document.querySelector('.hero-photo');photo.src=source;photo.alt=original.querySelector('.hero-photo').alt;}}catch(error){console.warn('AutoPrime: mantendo foto alternativa.',error);}})();
 </script>
-<script id="autoprime-blur-stack-interactions">
+<script id="autoprime-blur-stack-v2-interactions">
 (() => {
   'use strict';
+  const root = document.documentElement;
+  const menu = [...document.querySelectorAll('#nav-links a[href^="#"]')];
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const overlay = document.createElement('div');
-  overlay.className = 'ap-blur-stack';
-  overlay.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 5; i++) {
-    const layer = document.createElement('div');
-    layer.className = 'ap-blur-layer';
-    layer.style.setProperty('--i', i);
+  overlay.className = 'ap-fullscreen-glass';
+  overlay.setAttribute('aria-hidden','true');
+  for(let i=0;i<5;i++){
+    const layer=document.createElement('i');
+    layer.style.setProperty('--i',i);
     overlay.appendChild(layer);
   }
   document.body.appendChild(overlay);
-  const layers = Array.from(overlay.children);
-  const menu = Array.from(document.querySelectorAll('#nav-links a[href^="#"]'));
-  const sections = Array.from(document.querySelectorAll('main > section[id]'));
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-  let running = false, pending = null, frame = 0;
-
-  function targetTop(target) {
-    const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    return Math.max(0, Math.min(max, target.getBoundingClientRect().top + window.scrollY - offset));
+  let running=false, pending=null, frame=0;
+  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const offset=()=>parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+  function targetTop(target){
+    return Math.max(0,Math.min(root.scrollHeight-innerHeight,target.getBoundingClientRect().top+scrollY-offset()));
   }
-  function updateActive() {
-    frame = 0;
-    const offset = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 12;
-    let active = sections[0];
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= offset) active = section;
-    }
-    menu.forEach(link => {
-      if (active && link.getAttribute('href') === '#' + active.id) link.setAttribute('aria-current', 'location');
+  function updateActive(){
+    frame=0;
+    let active=sections[0];
+    for(const section of sections) if(section.getBoundingClientRect().top<=offset()+12) active=section;
+    menu.forEach(link=>{
+      if(active && link.hash==='#'+active.id) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
     });
   }
-  function scheduleActive() {
-    if (!frame) frame = requestAnimationFrame(updateActive);
-  }
-  function jump(target) {
-    const root = document.documentElement;
+  function scheduleActive(){if(!frame) frame=requestAnimationFrame(updateActive);}
+  function jump(target, push=true){
     root.classList.add('ap-stack-jump');
-    try {
-      if (location.hash !== '#' + target.id) history.pushState(null, '', '#' + target.id);
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    try{
+      if(push && location.hash!=='#'+target.id){try{history.pushState(null,'','#'+target.id);}catch(_){}}
+      if(!target.hasAttribute('tabindex'))target.setAttribute('tabindex','-1');
       target.focus({preventScroll:true});
-      window.scrollTo({top:targetTop(target), behavior:'instant'});
+      window.scrollTo({top:targetTop(target),behavior:'instant'});
       updateActive();
-    } finally {
-      root.classList.remove('ap-stack-jump');
+    }finally{root.classList.remove('ap-stack-jump');}
+  }
+  function setDirection(dir){
+    root.style.setProperty('--ap-dir',dir);
+    [...overlay.children].forEach((layer,i)=>layer.style.setProperty('--order',dir>0?i:4-i));
+  }
+  async function fallback(target,push){
+    let outgoing,incoming;
+    try{
+      overlay.className='ap-fullscreen-glass ap-cover';
+      outgoing=root.animate([{filter:'blur(0px)'},{filter:'blur(10px)',offset:.4},{filter:'blur(30px)'}],{duration:490,easing:'ease-in-out',fill:'forwards'});
+      await outgoing.finished;
+      jump(target,push);
+      incoming=root.animate([{filter:'blur(30px)'},{filter:'blur(11px)',offset:.4},{filter:'blur(0px)'}],{duration:590,easing:'ease-out',fill:'forwards'});
+      outgoing.cancel();
+      overlay.className='ap-fullscreen-glass ap-uncover';
+      await incoming.finished;
+    }finally{
+      outgoing?.cancel();incoming?.cancel();overlay.className='ap-fullscreen-glass';
     }
   }
-  function setDirection(direction) {
-    overlay.style.setProperty('--direction', direction);
-    layers.forEach((layer, i) => layer.style.setProperty('--order', direction > 0 ? i : layers.length - 1 - i));
-  }
-  async function navigate(target) {
-    pending = target;
-    if (running) return;
-    running = true;
-    try {
-      while (pending) {
-        let destination = pending;
-        pending = null;
-        if (reduced.matches || Math.abs(targetTop(destination) - window.scrollY) < 4) {
-          jump(destination);
-          continue;
-        }
-        setDirection(targetTop(destination) >= window.scrollY ? 1 : -1);
-        overlay.className = 'ap-blur-stack is-covering';
-        await wait(365);
-        // Se houver outro clique durante a cobertura, usa o destino mais recente.
-        if (pending) { destination = pending; pending = null; }
-        jump(destination);
-        overlay.className = 'ap-blur-stack is-revealing';
-        await wait(415);
-        overlay.className = 'ap-blur-stack';
-      }
-    } finally {
-      overlay.className = 'ap-blur-stack';
-      running = false;
+  async function transitionTo(target,push){
+    if(reduced.matches || Math.abs(targetTop(target)-scrollY)<4){jump(target,push);return;}
+    setDirection(targetTop(target)>=scrollY?1:-1);
+    root.classList.add('ap-stack-running');
+    let moved=false;
+    try{
+      if(typeof document.startViewTransition==='function'){
+        const transition=document.startViewTransition(()=>{jump(target,push);moved=true;});
+        // Capturas reais do viewport anterior e seguinte, sobrepostas e desfocadas.
+        // Se a captura for recusada pelo navegador, a navegação continua funcionando.
+        transition.ready.catch(()=>{});
+        await transition.finished;
+      }else if(typeof root.animate==='function'){
+        await fallback(target,push);moved=true;
+      }else{jump(target,push);moved=true;}
+    }catch(error){
+      if(!moved)jump(target,push);
+      console.warn('AutoPrime: transição indisponível.',error);
+    }finally{
+      root.classList.remove('ap-stack-running');
+      overlay.className='ap-fullscreen-glass';
     }
   }
-  // Links internos, inclusive logo, botão de explorar e rodapé.
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-    const id = link.getAttribute('href').slice(1);
-    const target = document.getElementById(id);
-    if (!target || !sections.includes(target)) return;
+  async function navigate(target,push=true){
+    pending={target,push};
+    if(running)return;
+    running=true;
+    try{
+      while(pending){const next=pending;pending=null;await transitionTo(next.target,next.push);}
+    }finally{running=false;}
+  }
+  document.addEventListener('click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    const link=event.target.closest('a[href^="#"]');
+    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+    const target=document.getElementById(link.hash.slice(1));
+    if(!target||!sections.includes(target))return;
     event.preventDefault();
-    const toggle = document.getElementById('mobile-toggle');
-    if (toggle && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+    const toggle=document.getElementById('mobile-toggle');
+    if(toggle?.getAttribute('aria-expanded')==='true')toggle.click();
     navigate(target);
   });
-  window.addEventListener('scroll', scheduleActive, {passive:true});
-  window.addEventListener('resize', scheduleActive, {passive:true});
-  window.addEventListener('hashchange', scheduleActive);
-  window.addEventListener('popstate', scheduleActive);
+  addEventListener('scroll',scheduleActive,{passive:true});
+  addEventListener('resize',scheduleActive,{passive:true});
+  addEventListener('hashchange',scheduleActive);
+  addEventListener('popstate',scheduleActive);
   updateActive();
 })();
 </script>
