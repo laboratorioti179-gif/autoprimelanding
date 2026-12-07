@@ -282,23 +282,31 @@ html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-pag
 </style>
 
 <style id="ap-cinematic-reveal-and-real-mist">
-/* A abertura e a pintura são as únicas camadas visíveis até o fim do vídeo. */
+/* Abertura: mantém a rolagem bloqueada até o fim do vídeo. A revelação visual
+   começa na primeira passada de tinta e não reinicia quando o vídeo termina. */
 html.ap-opening,html.ap-opening body{overflow:hidden;overscroll-behavior:none;}
-html.ap-opening .nav,html.ap-opening .hero-grid,html.ap-opening main>:not(.hero),html.ap-opening footer,html.ap-opening .whatsapp-float{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
-html.ap-opening .hero:after,html.ap-opening .hero:before{opacity:0;}
-.hero:after,.hero:before{transition:opacity .65s ease;}
-html.ap-site-ready .nav,html.ap-site-ready .hero-grid,html.ap-site-ready main>:not(.hero),html.ap-site-ready footer{animation:ap-site-reveal .72s ease both;}
-@keyframes ap-site-reveal{from{opacity:0;}to{opacity:1;}}
+html.ap-opening:not(.ap-site-revealing) .nav,html.ap-opening:not(.ap-site-revealing) .hero-grid,html.ap-opening:not(.ap-site-revealing) main>:not(.hero),html.ap-opening:not(.ap-site-revealing) footer,html.ap-opening:not(.ap-site-revealing) .whatsapp-float{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+html.ap-opening:not(.ap-site-revealing) .hero:after,html.ap-opening:not(.ap-site-revealing) .hero:before{opacity:0;}
+.hero:after,.hero:before{transition:opacity 2.8s cubic-bezier(.42,0,.24,1);}
+/* A navegação desce discretamente; o conteúdo flutua para cima. Sem deslocar
+   a geometria dos elementos ou deixar uma animação permanente no site. */
+html.ap-site-revealing .nav{animation:ap-premium-nav 2.9s cubic-bezier(.42,0,.24,1) .08s backwards;}
+html.ap-site-revealing .hero-grid{animation:ap-premium-float 3s cubic-bezier(.42,0,.24,1) backwards;}
+html.ap-site-revealing main>:not(.hero),html.ap-site-revealing footer{animation:ap-premium-float 2.8s cubic-bezier(.42,0,.24,1) .24s backwards;}
+html.ap-site-revealing .whatsapp-float{animation:ap-premium-fade 2.3s cubic-bezier(.42,0,.24,1) .65s backwards;}
+@keyframes ap-premium-float{0%{opacity:0;transform:translate3d(0,28px,0);filter:blur(5px);}40%{opacity:.42;filter:blur(2px);}100%{opacity:1;transform:translate3d(0,0,0);filter:blur(0);}}
+@keyframes ap-premium-nav{0%{opacity:0;transform:translate3d(0,-12px,0);}40%{opacity:.42;}100%{opacity:1;transform:translate3d(0,0,0);}}
+@keyframes ap-premium-fade{0%{opacity:0;}40%{opacity:.4;}100%{opacity:1;}}
 @media(max-width:850px){
-  .hero-visual.ap-cinema{transition:top .65s cubic-bezier(.22,.72,.25,1),height .65s cubic-bezier(.22,.72,.25,1);}
+  .hero-visual.ap-cinema{transition:top 1.5s cubic-bezier(.45,0,.23,1),height 1.5s cubic-bezier(.45,0,.23,1);}
   html.ap-opening .hero{min-height:100svh;}
   html.ap-opening .hero-visual.ap-cinema{top:0;height:100svh;}
-  html.ap-opening .hero-visual.ap-cinema:after{opacity:0;}
-  .hero-visual.ap-cinema:after{transition:opacity .65s ease;}
+  html.ap-opening:not(.ap-site-revealing) .hero-visual.ap-cinema:after{opacity:0;}
+  .hero-visual.ap-cinema:after{transition:opacity 2.8s cubic-bezier(.42,0,.24,1);}
 }
 /* Névoa atomizada em camadas, sem triângulo sólido, sem efeito neon. */
 .ap-paint-mist{position:absolute;left:0;top:0;display:block;width:100%;max-width:none;height:auto;aspect-ratio:3/1;transform:translateY(-50%);opacity:var(--ap-mist-opacity);filter:none;pointer-events:none;}
-@media(prefers-reduced-motion:reduce){html.ap-site-ready .nav,html.ap-site-ready .hero-grid,html.ap-site-ready main>:not(.hero),html.ap-site-ready footer{animation:none!important;}.hero-visual.ap-cinema,.hero:after,.hero:before{transition:none!important;}}
+@media(prefers-reduced-motion:reduce){html.ap-site-revealing .nav,html.ap-site-revealing .hero-grid,html.ap-site-revealing main>:not(.hero),html.ap-site-revealing footer,html.ap-site-revealing .whatsapp-float{animation:none!important;}.hero-visual.ap-cinema,.hero:after,.hero:before,.hero-visual.ap-cinema:after{transition:none!important;}}
 </style>
 <script>document.documentElement.classList.add('ap-opening');</script>
 <noscript><style>.ap-cinema-video{display:none!important}</style></noscript>
@@ -510,12 +518,13 @@ html.ap-site-ready .nav,html.ap-site-ready .hero-grid,html.ap-site-ready main>:n
   video.setAttribute('muted','');video.setAttribute('playsinline','');video.setAttribute('webkit-playsinline','');
   video.controls=false;video.defaultPlaybackRate=1;video.playbackRate=1;
   // Inicia a pintura quando falta um segundo da reprodução efetiva.
+  const revealSite=()=>{document.documentElement.classList.add('ap-site-revealing');};
   const startPaint=()=>{
     if(paintStarted)return;
     paintStarted=true;
     hero.classList.add('ap-paint-started');
-    if(!paint)return;
-    if(reduced.matches){paint.classList.add('ap-paint-complete','ap-tool-done');return;}
+    if(!paint){revealSite();return;}
+    if(reduced.matches){revealSite();paint.classList.add('ap-paint-complete','ap-tool-done');return;}
     // Trajetória contínua: entrada suave, passada de pintura, saída suave.
     // A máscara e o bico são atualizados pelo mesmo requestAnimationFrame.
     const enter=450, spray=2400, leave=750, total=enter+spray+leave;
@@ -526,7 +535,8 @@ html.ap-site-ready .nav,html.ap-site-ready .hero-grid,html.ap-site-ready main>:n
     const draw=now=>{
       // Durante o vídeo, acompanha o relógio da mídia; depois, segue sem salto.
       const t=Math.min(total,finished?paintElapsed+Math.max(0,now-endClock):paintElapsed);
-      if(reduced.matches){paint.classList.add('ap-paint-complete','ap-tool-done');paint.classList.remove('ap-painting');return;}
+      if(reduced.matches){revealSite();paint.classList.add('ap-paint-complete','ap-tool-done');paint.classList.remove('ap-painting');return;}
+      if(t>=enter)revealSite();
       let x,y,alpha,mist=0,front=-14,angle=-17;
       if(t<enter){
         const q=smooth(t/enter);
@@ -576,6 +586,7 @@ html.ap-site-ready .nav,html.ap-site-ready .hero-grid,html.ap-site-ready main>:n
     video.pause();
     scene.classList.add('is-finished');scene.classList.remove('is-playing','is-frame-playback');
     hero.classList.add('ap-intro-ended');
+    revealSite();
     document.documentElement.classList.remove('ap-opening');
     document.documentElement.classList.add('ap-site-ready');
     startPaint();
