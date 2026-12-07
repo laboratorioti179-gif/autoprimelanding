@@ -236,6 +236,46 @@ html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-pag
 .ap-paint-gun{width:52%;}
 @media(max-width:850px){.ap-paint-gun{width:50%;}}
 </style>
+<style id="autoprime-mobile-composition">
+/* Celular/tablet: quadro cinematográfico independente, seguido da chamada comercial. Desktop intacto. */
+@media (max-width:850px){
+  .hero{--ap-mobile-nav:70px;--ap-mobile-stage:clamp(220px,63vw,390px);min-height:0;display:block;position:relative;padding:calc(var(--ap-mobile-nav) + var(--ap-mobile-stage)) 0 0;overflow:hidden;background:#101113;isolation:isolate;}
+  .hero:before,.hero:after{display:none;}
+  .hero-visual.ap-cinema{top:var(--ap-mobile-nav);right:0;bottom:auto;left:0;width:100%;height:var(--ap-mobile-stage);z-index:0;margin:0;overflow:hidden;}
+  .ap-cinema-photo,.ap-cinema-video,.ap-cinema-final{width:100%;height:100%;object-position:center center;background-position:center center;background-size:cover;object-fit:cover;}
+  .hero-visual.ap-cinema:after{display:block;content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(9,10,12,.12) 0%,transparent 30%,rgba(16,17,19,.16) 68%,#101113 100%);}
+  .hero-grid{display:block;position:relative;z-index:2;width:100%;max-width:none;padding:5px 22px 30px;margin:0;background:#101113;}
+  .hero-copy{width:100%;max-width:650px;margin:0 auto;text-align:left;}
+  .hero .eyebrow{font-size:10px;letter-spacing:.11em;line-height:1.45;gap:8px;}
+  .hero .eyebrow:before{width:18px;}
+  .hero h1{font-size:clamp(33px,9.25vw,56px);line-height:1.04;letter-spacing:-.055em;margin:15px 0 16px;max-width:100%;overflow-wrap:normal;}
+  .hero .hero-copy p{font-size:15px;line-height:1.6;margin:0 0 16px;text-shadow:none;}
+  .hero-buttons{display:grid;grid-template-columns:1fr;gap:10px;margin:23px 0 15px;}
+  .hero-buttons .btn{min-height:52px;width:100%;font-size:13px;padding:12px 14px;}
+  .hero .hero-reassurance{font-size:12px!important;line-height:1.5;margin:0 0 16px!important;}
+  .hero-notes{font-size:11px;gap:8px 14px;}
+  .ap-after-logo{top:calc(var(--ap-mobile-nav) + var(--ap-mobile-stage) * .46);right:auto;left:50%;width:clamp(112px,37vw,190px);transform:translate(-50%,-50%);z-index:1;}
+  .ap-paint-gun{width:50%;}
+  .ap-video-retry:not([hidden]){position:absolute;top:calc(var(--ap-mobile-nav) + var(--ap-mobile-stage) - 64px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);margin:0;white-space:nowrap;z-index:5;}
+  .nav .logo-mark.ap-nav-brand{width:43px;}
+  .nav .logo{gap:10px;font-size:23px;}
+  .nav-inner{min-height:70px;}
+  .mobile-toggle{display:block;flex:none;}
+  .nav-cta{display:none;}
+  .nav-links{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;padding:10px 24px 22px;background:#17181a;border-bottom:1px solid #333;gap:0;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:12px 0;border-bottom:1px solid #333;white-space:normal;}
+  .whatsapp-float{width:52px;height:52px;padding:0!important;right:14px;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));border-radius:50%;gap:0;display:flex;align-items:center;justify-content:center;transition:opacity .18s,visibility .18s;}
+  .whatsapp-float>span:not(.wa-icon-badge){display:none!important;}
+  .whatsapp-float .wa-icon-badge{width:36px;height:36px;flex:0 0 36px;border-radius:50%;}
+  .whatsapp-float .wa-icon-badge svg{width:25px;height:25px;}
+  .whatsapp-float.ap-mobile-cta-overlap{opacity:0;visibility:hidden;pointer-events:none;}
+  footer{padding-bottom:calc(42px + env(safe-area-inset-bottom));}
+}
+@media (max-width:360px){.hero-grid{padding-inline:17px}.hero h1{font-size:clamp(29px,9.4vw,34px)}.hero .hero-copy p{font-size:14px}.nav .logo-mark.ap-nav-brand{width:39px}.nav .logo{font-size:21px}}
+@media (min-width:681px) and (max-width:850px){.hero-grid{padding-inline:32px;padding-bottom:40px}.hero-buttons{grid-template-columns:1fr 1fr}}
+</style>
+
 </head>
 <body>
 <header class="nav"><div class="container nav-inner"><a class="logo" href="#inicio" aria-label="AutoPrime - início"><span class="logo-mark ap-nav-brand" aria-hidden="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTAgMTcwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjE3MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBdXRvUHJpbWUiPjxwYXRoIGZpbGw9IiNmYTQ4MTAiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE1LDAuNSBIMTc0LjUgUTE4OS41LDAuNSAxODkuNSwxNS41IFYxNTQuNSBRMTg5LjUsMTY5LjUgMTc0LjUsMTY5LjUgSDE1IFEwLjUsMTY5LjUgMC41LDE1NC41IFYxNS41IFEwLjUsMC41IDE1LDAuNSBaIE0xNSA5MEgyOFE0NCA5MCA0NCAxMDZWMTExUTQ0IDEyNiAyOSAxMjZIMjZWMTUwSDE1WiBNMjYgMTAxVjExNUgyOVEzMyAxMTUgMzMgMTA5VjEwN1EzMyAxMDEgMjkgMTAxWiBNNDggOTBINjJRNzcgOTAgNzcgMTA0VjExMVE3NyAxMTkgNzAgMTIyUTc3IDEyNSA3NyAxMzVWMTUwSDY1VjEzNFE2NSAxMjggNjAgMTI4SDU5VjE1MEg0OFogTTU5IDEwMVYxMTdINjJRNjYgMTE3IDY2IDExMVYxMDdRNjYgMTAxIDYyIDEwMVogTTgwIDkwSDkyVjE1MEg4MFogTTk2IDkwSDExM0wxMjAgMTI0TDEyNyA5MEgxNDNWMTUwSDEzMlYxMDlMMTI0IDE1MEgxMTZMMTA3IDEwOVYxNTBIOTZaIE0xNDggOTBIMTczVjEwMUgxNjBWMTEzSDE3MVYxMjRIMTYwVjEzOUgxNzNWMTUwSDE0OFoiLz48cGF0aCBmaWxsPSIjMDUwNTA1IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMyAyN0g0MUw0NyA4M0gzNUwzNCA3NEgyOEwyNyA4M0gxNlogTTI5IDYySDMzTDMxIDM4WiBNNTAgMjdINjFWNjhRNjEgNzIgNjQgNzJRNjcgNzIgNjcgNjhWMjdINzhWNjhRNzggODMgNjQgODNRNTAgODMgNTAgNjhaIE04MCAyN0gxMDVWMzlIOThWODNIODdWMzlIODBaIE0xMjEgMjZRMTM1IDI2IDEzNSA0MVY2OVExMzUgODMgMTIxIDgzUTEwNyA4MyAxMDcgNjlWNDFRMTA3IDI2IDEyMSAyNlogTTEyMSAzN1ExMTggMzcgMTE4IDQzVjY3UTExOCA3MyAxMjEgNzNRMTI0IDczIDEyNCA2N1Y0M1ExMjQgMzcgMTIxIDM3WiIvPjxwYXRoIGZpbGw9IiMyNDIzMjMiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE0Mi4wMCw4Ny43NCBMMTQxLjI2LDg3LjAwIEwxNDEuMjcsODEuMDAgTDE0Mi4wMCw3OS42NiBMMTQzLjQxLDczLjAwIEwxNDQuMTgsNzIuMDAgTDE0NC4yNiw2OS4wMCBMMTQ1LjE0LDY4LjAwIEwxNDYuMTQsNjMuMDAgTDE0NC41Miw2MS4wMCBMMTQzLjAwLDYwLjc0IEwxNDEuMjgsNTkuMDAgTDE0My4wMCw1Ni4yMCBMMTQ3LjAwLDU2LjE1IEwxNDcuNjQsNTQuMDAgTDE0Ni4wMCw1Mi44NSBMMTQ0LjAwLDUzLjU0IEwxNDIuNTksNTIuMDAgTDE0Mi41MCw1MS4wMCBMMTQ0LjAwLDQ5LjY2IEwxNDUuMDAsNTAuMTggTDE0OC4wMCw1MC4xMyBMMTUwLjAwLDQ5LjI5IEwxNTMuMzYsNDkuMDAgTDE1NC4xNSw0OC4wMCBMMTU0LjAwLDQ0LjcyIEwxNTMuMDAsNDQuNzQgTDE1MS4wMCw0Ni42OSBMMTUwLjMxLDQ2LjAwIEwxNTAuMjEsNDQuMDAgTDE1Mi4wMCw0Mi4yNiBMMTU0LjAwLDQyLjQ3IEwxNTguMDAsNDUuMTkgTDE1OS4yMSw0NS4wMCBMMTU3LjcyLDQzLjAwIEwxNTYuMDAsNDEuODYgTDE1My4wMCw0MS40NyBMMTUyLjAwLDQwLjgzIEwxNDguMDAsNDAuNjkgTDE0Ny4zMSw0MC4wMCBMMTQ2LjE2LDM3LjAwIEwxNDQuMjMsMzUuMDAgTDE0My4xOSwzMi4wMCBMMTQxLjUyLDMwLjAwIEwxMzkuMTQsMjUuMDAgTDEzNS41MSwyMS4wMCBMMTM0LjQ1LDE3LjAwIEwxMzYuMjUsMTQuMDAgTDE0MC4wMCwxMC4yNiBMMTQzLjAwLDguNDQgTDE0OC4wMCw2LjIzIEwxNTQuMDAsNi4yNyBMMTU2LjU4LDEwLjAwIEwxNTcuMDAsMTMuNTcgTDE2NS43MywyOS4wMCBMMTY1LjYxLDMyLjAwIEwxNjIuODIsMzguMDAgTDE2NC44MSw0NS4wMCBMMTY2LjAwLDQ2LjE4IEwxNzEuMDAsNDYuNTkgTDE3Mi4wMCw1MC41OCBMMTcyLjQ5LDQ3LjAwIEwxNzMuMDAsNDYuNDkgTDE3NC4wMCw0Ny4yMSBMMTc3LjAwLDQ3LjMxIEwxNzcuNjksNDguMDAgTDE3Ni44Myw1MC4wMCBMMTc2Ljg0LDUyLjAwIEwxNzguMDQsNTQuMDAgTDE3Ny4wMCw1NC42NyBMMTczLjAwLDU0LjczIEwxNzIuMDAsNTMuMzUgTDE3MS4zNSw1NS4wMCBMMTcwLjAwLDU1LjcyIEwxNjIuMDAsNTUuNzcgTDE2MS44Miw1OC4wMCBMMTYyLjU5LDU5LjAwIEwxNjIuMTcsNjIuMDAgTDE2Mi42NCw2OC4wMCBMMTYyLjAwLDY4LjY0IEwxNjAuMzgsNjcuMDAgTDE1OS4wMCw1OS42NSBMMTUzLjMzLDYxLjAwIEwxNTAuODIsNzAuMDAgTDE1MS4yNCw3MS4wMCBMMTU1LjUyLDczLjAwIEwxNTMuMDAsNzMuNzkgTDE1Mi4wMCw3NS41OCBMMTUxLjYyLDc4LjAwIEwxNTAuODUsNzkuMDAgTDE1MC42NSw4Mi4wMCBMMTQ4LjgzLDg1LjAwIEwxNDkuMDYsODcuMDAgTDE0OC4wMCw4Ny43NCBMMTQ2LjQ3LDg3LjAwIEwxNDYuMDAsODMuNzkgTDE0My4wMCw4Ny43NFogTTE1My4yNCw1Ni4wMCBMMTU0LjE2LDU1LjAwIEwxNTQuMDAsNTMuNjIgTDE1My4wMCw1Mi44MSBMMTUxLjAwLDUyLjgxIEwxNTAuODIsNTUuMDAgTDE1Mi4wMCw1Ni4xNVoiLz48L3N2Zz4=" alt="" width="190" height="170" /></span><span>Auto<strong>Prime</strong></span></a><nav id="nav-links" class="nav-links" aria-label="Menu principal"><a href="#funcionalidades">Funcionalidades</a><a href="#na-pratica">Na prática</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav><a class="btn btn-primary nav-cta js-whatsapp" href="https://wa.me/5511917981624?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20AutoPrime%20e%20saber%20como%20come%C3%A7ar%20a%20usar%20na%20minha%20oficina." target="_blank" rel="noopener noreferrer" >Falar com especialista ↗</a><button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button></div></header>
@@ -473,5 +513,32 @@ html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-pag
   watchdog=setTimeout(()=>{if(!finished&&video.paused){offer();play();}},3500);
 })();
 </script>
+<script id="autoprime-mobile-cta-guard">
+(()=>{
+  const floating=document.querySelector('.whatsapp-float');
+  if(!floating)return;
+  const mobile=matchMedia('(max-width:850px)');
+  const buttons=Array.from(document.querySelectorAll('main .btn, main .ap-video-retry'));
+  let pending=false;
+  const check=()=>{
+    pending=false;
+    if(!mobile.matches){floating.classList.remove('ap-mobile-cta-overlap');return;}
+    const a=floating.getBoundingClientRect();
+    const overlap=buttons.some(b=>{
+      if(b.hidden||!b.getClientRects().length)return false;
+      const r=b.getBoundingClientRect();
+      return r.left<a.right+8&&r.right>a.left-8&&r.top<a.bottom+8&&r.bottom>a.top-8;
+    });
+    floating.classList.toggle('ap-mobile-cta-overlap',overlap);
+  };
+  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(check);}};
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});
+  if(window.visualViewport){visualViewport.addEventListener('resize',schedule);visualViewport.addEventListener('scroll',schedule);}
+  if(document.fonts)document.fonts.ready.then(schedule);
+  if(window.ResizeObserver){const ro=new ResizeObserver(schedule);ro.observe(document.querySelector('main'));}
+  check();
+})();
+</script>
+
 </body>
 </html>
