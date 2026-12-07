@@ -199,7 +199,7 @@ main>section:not(.hero){padding:clamp(72px,9vw,145px) 0}.section-head,.section-h
 @keyframes ap-mist-drift{from{opacity:.62;transform:translateX(3px)}to{opacity:.94;transform:translateX(-5px)}}
 .ap-after-logo.ap-tool-done .ap-paint-tool{display:none;}
 @media(min-width:851px) and (max-width:1250px){.hero-copy{width:62%;}.hero h1{font-size:clamp(42px,5.6vw,72px)}.ap-after-logo{right:8%;width:min(23vw,290px)}}
-@media(max-width:850px){.hero-grid{padding-top:clamp(230px,37vw,320px)}.ap-after-logo{top:clamp(104px,14vw,138px);right:clamp(40px,13vw,86px);width:clamp(128px,29vw,190px);transform:none}.ap-paint-gun{width:42%;}}
+@media(max-width:850px){.hero-grid{padding-top:clamp(230px,37vw,320px)}.ap-after-logo{top:clamp(104px,14vw,138px);right:clamp(40px,13vw,86px);width:clamp(128px,29vw,190px);transform:none}.ap-paint-gun{width:42%;}.ap-paint-mist{left:6%;width:82%;aspect-ratio:2.35/1;filter:none!important;mix-blend-mode:normal!important;opacity:calc(var(--ap-mist-opacity) * .72);}}
 @media(prefers-reduced-motion:reduce){.hero.ap-paint-started .ap-after-logo{--ap-painted:114%!important;}.ap-paint-tool{display:none!important;}}
 </style>
 
@@ -428,19 +428,51 @@ html.ap-site-revealing main>:not(.hero),html.ap-site-revealing footer{animation:
   ];
   let seed=92743;
   const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-  const hazeParticles=Array.from({length:mobileFast?36:100},()=>({phase:rand(),speed:.55+rand()*.45,spread:(rand()+rand()+rand()-1.5)/1.42,wave:rand()*6.283,r:rand(),color:Math.floor(rand()*hazeSprites.length)}));
-  const coreParticles=Array.from({length:mobileFast?52:150},()=>({phase:rand(),speed:.92+rand()*.82,spread:(rand()+rand()-1)/1.55,wave:rand()*6.283,r:rand(),color:Math.floor(rand()*coreSprites.length),life:.6+rand()*.4}));
+  const hazeParticles=Array.from({length:mobileFast?12:100},()=>({phase:rand(),speed:.55+rand()*.45,spread:(rand()+rand()+rand()-1.5)/1.42,wave:rand()*6.283,r:rand(),color:Math.floor(rand()*hazeSprites.length)}));
+  const coreParticles=Array.from({length:mobileFast?18:150},()=>({phase:rand(),speed:.92+rand()*.82,spread:(rand()+rand()-1)/1.55,wave:rand()*6.283,r:rand(),color:Math.floor(rand()*coreSprites.length),life:.6+rand()*.4}));
   let lastMistFrame=-Infinity;
   const drawMist=(ms,strength)=>{
     if(!mistCtx||!mistCanvas)return;
-    if(strength>0 && ms-lastMistFrame<1000/(mobileFast?20:30))return;
+    if(strength>0 && ms-lastMistFrame<1000/(mobileFast?16:30))return;
     lastMistFrame=ms;
     const w=mistCanvas.width,h=mistCanvas.height;mistCtx.clearRect(0,0,w,h);
     if(strength<=0)return;
     const nozzleX=w*0.88;
     const nozzleY=h*0.5;
     const bodyAlpha=Math.min(1,strength*1.18);
-    // Broad soft cloud: realistic overspray floating around the paint stream.
+    if(mobileFast){
+      // Mobile: compact, stable spray to avoid GPU artifacts near the end of the video.
+      for(const p of hazeParticles){
+        const a=(p.phase+ms/1500*p.speed)%1;
+        const fade=Math.min(1,a*8)*Math.pow(1-a,1.35)*bodyAlpha;
+        const dist=w*(0.08+0.42*a);
+        const plume=3+h*.12*Math.pow(a,.92);
+        const x=nozzleX-dist;
+        const y=nozzleY+p.spread*plume+Math.sin(ms*.0012+p.wave)*plume*.04;
+        const radius=(7+24*Math.pow(a,.84))*(.66+p.r*.5);
+        mistCtx.globalAlpha=fade*(.12+p.r*.08);
+        mistCtx.drawImage(hazeSprites[p.color],x-radius,y-radius,radius*2,radius*2);
+      }
+      for(const p of coreParticles){
+        const a=(p.phase+ms/520*p.speed)%1;
+        const fade=Math.min(1,a*14)*Math.pow(1-a,1.7)*bodyAlpha;
+        const dist=w*(0.05+0.46*a);
+        const plume=2+h*.07*Math.pow(a,.8);
+        const x=nozzleX-dist;
+        const y=nozzleY+p.spread*plume+Math.sin(ms*.0031+p.wave)*plume*.05;
+        const radius=(1.8+8.5*Math.pow(a,.8))*(.72+p.r*.42);
+        mistCtx.globalAlpha=fade*(.18+p.r*.1);
+        mistCtx.drawImage(coreSprites[p.color],x-radius,y-radius,radius*2,radius*2);
+      }
+      const puffR=(10+strength*10)*DPR;
+      mistCtx.globalAlpha=.1*bodyAlpha;
+      mistCtx.drawImage(hazeSprites[1],nozzleX-puffR,nozzleY-puffR*.75,puffR*1.85,puffR*1.5);
+      mistCtx.globalAlpha=.12*bodyAlpha;
+      mistCtx.drawImage(coreSprites[1],nozzleX-puffR*.55,nozzleY-puffR*.34,puffR*1.02,puffR*.68);
+      mistCtx.globalAlpha=1;
+      return;
+    }
+    // Desktop: full broad cloud.
     for(const p of hazeParticles){
       const a=(p.phase+ms/1150*p.speed)%1;
       const appear=Math.min(1,a*10);
@@ -450,11 +482,10 @@ html.ap-site-revealing main>:not(.hero),html.ap-site-revealing footer{animation:
       const plume=(10+h*.26*Math.pow(a,.9));
       const x=nozzleX-dist;
       const y=nozzleY+p.spread*plume+Math.sin(ms*.0018+p.wave+a*6)*plume*.05;
-      const radius=(14+72*Math.pow(a,.86))*(.72+p.r*.92)*(mobileFast?.6:1);
-      mistCtx.globalAlpha=fade*(mobileFast?(.24+p.r*.17):(.12+p.r*.11));
+      const radius=(14+72*Math.pow(a,.86))*(.72+p.r*.92);
+      mistCtx.globalAlpha=fade*(.12+p.r*.11);
       mistCtx.drawImage(hazeSprites[p.color],x-radius,y-radius,radius*2,radius*2);
     }
-    // Denser core of paint aerosol: visible but still soft, without a cartoon beam.
     for(const p of coreParticles){
       const a=(p.phase+ms/370*p.speed)%1;
       const appear=Math.min(1,a*24);
@@ -464,11 +495,10 @@ html.ap-site-revealing main>:not(.hero),html.ap-site-revealing footer{animation:
       const plume=(4+h*.11*Math.pow(a,.78));
       const x=nozzleX-dist;
       const y=nozzleY+p.spread*plume+Math.sin(ms*.0044+p.wave+a*8)*plume*.1;
-      const radius=(2.6+16*Math.pow(a,.8))*(.65+p.r*.95)*(mobileFast?.7:1);
-      mistCtx.globalAlpha=fade*(mobileFast?(.36+p.r*.27):(.24+p.r*.26));
+      const radius=(2.6+16*Math.pow(a,.8))*(.65+p.r*.95);
+      mistCtx.globalAlpha=fade*(.24+p.r*.26);
       mistCtx.drawImage(coreSprites[p.color],x-radius,y-radius,radius*2,radius*2);
     }
-    // A very subtle dense puff near the nozzle gives a premium realistic spray start.
     const puffR=(18+strength*22)*DPR;
     mistCtx.globalAlpha=.16*bodyAlpha;
     mistCtx.drawImage(hazeSprites[1],nozzleX-puffR*1.15,nozzleY-puffR,puffR*2.3,puffR*2);
@@ -512,7 +542,7 @@ html.ap-site-revealing main>:not(.hero),html.ap-site-revealing footer{animation:
         const p=u-.045*Math.sin(2*Math.PI*u);
         x=-7-13*Math.sin(Math.PI*p);y=blend(-8,106,p);
         front=y+6;alpha=1;angle=-17+3*Math.sin(2*Math.PI*p);
-        mist=.98*smooth(u/.055)*smooth((1-u)/.05);
+        mist=(mobileFast?.56:.98)*smooth(u/.055)*smooth((1-u)/.05);
         paint.classList.add('ap-painting');
       }else{
         const q=smooth((t-enter-spray)/leave);
