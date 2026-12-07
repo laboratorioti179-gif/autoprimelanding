@@ -190,6 +190,63 @@ html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-pag
 .hero-paintgun-aura,.hero-paintgun-spray{display:none!important;}
 @media(max-width:850px){.hero-paintgun-wrap{width:min(82%,420px);right:auto;}}
 </style>
+
+<style id="autoprime-v12-mobile-alignment">
+/* A área branca deve centralizar o SVG, mesmo com a regra antiga dos spans. */
+@media (max-width: 850px) {
+  .whatsapp-float .wa-icon-badge {
+    display: inline-grid !important;
+    place-items: center;
+    align-items: center;
+    justify-items: center;
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+    box-sizing: border-box;
+  }
+  .whatsapp-float .wa-icon-badge svg {
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    flex: none;
+    align-self: center;
+    justify-self: center;
+    transform: none;
+  }
+  .hero-visual.hero-paintgun-scene {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 28px auto 0;
+    overflow: visible;
+  }
+  .hero-paintgun-wrap {
+    flex: 0 0 auto;
+    position: relative;
+    top: auto;
+    right: auto;
+    left: -2%; /* Compensa a margem transparente assimétrica do PNG. */
+    width: min(86%, 420px);
+    height: auto;
+    margin: 0;
+    transform: translate3d(var(--ap-gun-x, 0px), 0, 0);
+  }
+  .hero-paintgun { width: 100%; height: auto; object-fit: contain; }
+}
+@media (max-width: 680px) {
+  .whatsapp-float { gap: 10px; padding: 10px 14px 10px 10px; }
+  .whatsapp-float > span:not(.wa-icon-badge) { align-items: center; }
+}
+@media (max-width: 850px) and (prefers-reduced-motion: reduce) {
+  .hero-paintgun-wrap { transform: none !important; }
+}
+</style>
 </head>
 <body>
 <header class="nav"><div class="container nav-inner"><a class="logo" href="#inicio" aria-label="AutoPrime - início"><span class="logo-mark">A</span><span>Auto<strong>Prime</strong></span></a><nav id="nav-links" class="nav-links" aria-label="Menu principal"><a href="#funcionalidades">Funcionalidades</a><a href="#na-pratica">Na prática</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav><a class="btn btn-primary nav-cta js-whatsapp" href="https://wa.me/5511917981624?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20AutoPrime%20e%20saber%20como%20come%C3%A7ar%20a%20usar%20na%20minha%20oficina." target="_blank" rel="noopener noreferrer" >Falar com especialista ↗</a><button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button></div></header>
@@ -364,9 +421,9 @@ html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-pag
     const mobile = innerWidth <= 850;
     const visual = scene.getBoundingClientRect();
     // No celular, a pistola só começa a sair depois que já está visível.
-    const start = mobile ? Math.min(innerHeight * .55, visual.height * .7) : 25;
-    const elapsed = mobile ? innerHeight - visual.top - start : -rect.top - start;
-    const travel = mobile ? Math.max(360, visual.height + innerHeight * .30) : Math.max(500, rect.height * .88);
+    const start = mobile ? innerHeight * .45 : 25;
+    const elapsed = mobile ? start - (visual.top + visual.height / 2) : -rect.top - start;
+    const travel = mobile ? Math.max(360, start + visual.height / 2) : Math.max(500, rect.height * .88);
     const progress = reduced.matches ? 0 : clamp(elapsed / travel);
     // Curva suave no início; não há rotação, zoom, fade nem salto.
     const eased = Math.pow(progress, 1.35);
