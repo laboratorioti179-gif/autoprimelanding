@@ -247,6 +247,18 @@ html.ap-stack-running::view-transition-new(root){z-index:1;animation-name:ap-pag
   .hero-paintgun-wrap { transform: none !important; }
 }
 </style>
+<style id="autoprime-v13-paintgun-spacing">
+/* Aproxima a pistola do texto, preservando a fotografia e a animação horizontal. */
+@media (min-width: 1101px) {
+  .hero-paintgun-wrap { right: max(8%, calc((100% - 1440px) / 2 + 60px)); }
+}
+@media (min-width: 851px) and (max-width: 1100px) {
+  .hero-paintgun-wrap { right: 6%; }
+}
+@media (max-width: 850px) {
+  .hero-visual.hero-paintgun-scene { margin-top: 8px; }
+}
+</style>
 </head>
 <body>
 <header class="nav"><div class="container nav-inner"><a class="logo" href="#inicio" aria-label="AutoPrime - início"><span class="logo-mark">A</span><span>Auto<strong>Prime</strong></span></a><nav id="nav-links" class="nav-links" aria-label="Menu principal"><a href="#funcionalidades">Funcionalidades</a><a href="#na-pratica">Na prática</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav><a class="btn btn-primary nav-cta js-whatsapp" href="https://wa.me/5511917981624?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20AutoPrime%20e%20saber%20como%20come%C3%A7ar%20a%20usar%20na%20minha%20oficina." target="_blank" rel="noopener noreferrer" >Falar com especialista ↗</a><button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">☰</button></div></header>
